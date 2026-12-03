@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Warehouse Live Weather</title>
+
+    <!-- CSS FILE -->
+    <link rel="stylesheet" href="weather.css">
+
+</head>
+
+<body>
+
+    <!-- WAREHOUSE WEATHER WIDGET -->
+    <div id="weatherWidget" class="weather-widget">
+
+        <!-- WEATHER HEADER -->
+        <div class="weather-top">
+
+            <div>
+
+                <h3>WEATHER</h3>
+
+                <p id="weatherCity">Hyderabad, India</p>
+
+            </div>
+
+            <span class="weather-status">● LIVE</span>
+
+        </div>
+
+
+        <!-- WEATHER TEMPERATURE AND CONDITION -->
+        <div class="weather-center">
+
+            <!-- WEATHER EMOJI -->
+            <div id="weatherEmoji" class="weather-emoji">
+                🌤️
+            </div>
+
+            <div>
+
+                <!-- TEMPERATURE -->
+                <h1 id="temperature">--°C</h1>
+
+                <!-- WEATHER DESCRIPTION -->
+                <p id="description">
+                    Loading weather...
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- WEATHER DETAILS -->
+        <div class="weather-info">
+
+            <!-- HUMIDITY -->
+            <div>
+
+                <span>Humidity</span>
+
+                <strong id="humidity">--%</strong>
+
+            </div>
+
+
+            <!-- WIND SPEED -->
+            <div>
+
+                <span>Wind Speed</span>
+
+                <strong id="windSpeed">-- km/h</strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- ADDITIONAL WEATHER DETAILS -->
+        <div class="weather-info">
+
+            <!-- FEELS LIKE -->
+            <div>
+
+                <span>Feels Like</span>
+
+                <strong id="feelsLike">--°C</strong>
+
+            </div>
+
+
+            <!-- RAIN -->
+            <div>
+
+                <span>Rain</span>
+
+                <strong id="rainAmount">-- mm</strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- WEATHER FOOTER -->
+        <div class="weather-footer">
+
+            <span id="weatherUpdated">
+                Connecting...
+            </span>
+
+            <button id="refreshWeather" type="button">
+                ↻ Refresh
+            </button>
+
+        </div>
+
+
+        <!-- WEATHER SOURCE -->
+       
+
+    </div>
+
+
+    <!-- JAVASCRIPT FILE -->
+    <script src="weather.js"></script>
+
+</body>
+
+</html>

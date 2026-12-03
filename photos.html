@@ -1,0 +1,510 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GAMEZONE - Photos Gallery</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="stylesheet" href="Photos.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+    <div class="brand-logo">
+    <img src="images/Lorhan.png" alt="Game Zone Logo">
+    </div>
+        
+    </nav>
+
+    <main class="main-container">
+
+        <h1 class="page-title">
+            Photos <span>Gallery</span> 📸
+        </h1>
+
+        <p class="subtitle">
+            Upload your favourite memories and explore party photos.
+        </p>
+
+        <!-- UPLOAD SECTION -->
+        <section class="upload-box">
+
+            <i class="bi bi-cloud-arrow-up-fill"></i>
+
+            <h4 class="mt-3">Upload Your Photos</h4>
+
+            <p class="subtitle">
+                Select multiple images. Maximum size: 5 MB per image.
+            </p>
+
+            <input
+                type="file"
+                id="photoInput"
+                accept="image/*"
+                multiple
+                hidden
+            >
+
+            <button class="upload-btn" id="choosePhotosBtn">
+                <i class="bi bi-images"></i>
+                Choose Photos
+            </button>
+
+            <div class="preview-grid" id="previewGrid"></div>
+
+            <div class="mt-3">
+                <button class="upload-btn" id="uploadBtn" disabled>
+                    <i class="bi bi-cloud-upload"></i>
+                    Upload to Supabase
+                </button>
+            </div>
+
+            <div class="status" id="uploadStatus"></div>
+
+        </section>
+
+        <!-- GALLERY TOOLBAR -->
+        <div class="toolbar">
+
+            <div>
+                <h5 class="mb-1">My Gallery</h5>
+                <small class="subtitle">
+                    <span class="photo-count" id="photoCount">0</span>
+                    Photos |
+                    <span class="photo-count" id="selectedCount">0</span>
+                    Selected
+                </small>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+
+                <button class="select-btn" id="selectAllBtn">
+                    <i class="bi bi-check2-square"></i>
+                    Select All
+                </button>
+
+                <button class="select-btn" id="deselectAllBtn">
+                    <i class="bi bi-square"></i>
+                    Deselect All
+                </button>
+
+                <button class="delete-btn" id="deleteSelectedBtn" disabled>
+                    <i class="bi bi-trash"></i>
+                    Delete Selected
+                </button>
+
+                <button class="select-btn" id="refreshBtn">
+                    <i class="bi bi-arrow-clockwise"></i>
+                </button>
+
+            </div>
+        </div>
+
+        <!-- GALLERY -->
+        <div class="photo-grid" id="photoGrid"></div>
+
+        <div class="empty-state" id="emptyState" style="display:none;">
+            <i class="bi bi-images"></i>
+            <h5 class="mt-3">No Photos Uploaded</h5>
+            <p>Upload your first photo to get started.</p>
+        </div>
+
+    </main>
+
+    <script>
+        // =====================================
+        // SUPABASE CONFIGURATION
+        // =====================================
+
+       const SUPABASE_URL = "https://spugcjfgyhrxkdtefjdn.supabase.co";
+       const SUPABASE_ANON_KEY = "sb_publishable_Ed2Ka1kGLbyjizQlfUyitw_TtXwGRpZ";
+
+        // Use the SAME party ID as your existing app.
+        const PARTY_ID = "YOUR_PARTY_ID";
+
+        const BUCKET = "party-photos";
+
+        const db = window.supabase.createClient(
+            SUPABASE_URL,
+            SUPABASE_ANON_KEY
+        );
+
+        // =====================================
+        // VARIABLES
+        // =====================================
+
+        let selectedPhotoPaths = new Set();
+        let pendingFiles = [];
+
+        const photoInput = document.getElementById("photoInput");
+        const previewGrid = document.getElementById("previewGrid");
+        const photoGrid = document.getElementById("photoGrid");
+
+        // =====================================
+        // CHOOSE PHOTOS
+        // =====================================
+
+        document.getElementById("choosePhotosBtn")
+            .addEventListener("click", () => {
+                photoInput.click();
+            });
+
+        photoInput.addEventListener("change", () => {
+
+            pendingFiles = Array.from(photoInput.files || []);
+
+            previewGrid.innerHTML = "";
+
+            pendingFiles = pendingFiles.filter(file => {
+
+                if (!file.type.startsWith("image/")) {
+                    alert(file.name + " is not an image.");
+                    return false;
+                }
+
+                if (file.size > 5 * 1024 * 1024) {
+                    alert(file.name + " exceeds the 5 MB limit.");
+                    return false;
+                }
+
+                return true;
+            });
+
+            pendingFiles.forEach(file => {
+
+                const img = document.createElement("img");
+
+                img.src = URL.createObjectURL(file);
+
+                previewGrid.appendChild(img);
+            });
+
+            document.getElementById("uploadBtn").disabled =
+                pendingFiles.length === 0;
+
+            document.getElementById("uploadStatus").textContent =
+                pendingFiles.length + " photos selected.";
+
+        });
+
+        // =====================================
+        // UPLOAD PHOTOS TO SUPABASE STORAGE
+        // =====================================
+
+        document.getElementById("uploadBtn")
+            .addEventListener("click", uploadPhotos);
+
+        async function uploadPhotos() {
+
+            if (!pendingFiles.length) return;
+
+            const button = document.getElementById("uploadBtn");
+            const status = document.getElementById("uploadStatus");
+
+            button.disabled = true;
+
+            let successCount = 0;
+            let failedCount = 0;
+
+            for (const file of pendingFiles) {
+
+                try {
+
+                    const cleanName = file.name
+                        .replace(/[^a-zA-Z0-9._-]/g, "_");
+
+                    const path =
+                        `${PARTY_ID}/${Date.now()}-${crypto.randomUUID()}-${cleanName}`;
+
+                    const { error } = await db.storage
+                        .from(BUCKET)
+                        .upload(path, file, {
+                            cacheControl: "3600",
+                            upsert: false,
+                            contentType: file.type
+                        });
+
+                    if (error) throw error;
+
+                    successCount++;
+
+                } catch (error) {
+
+                    console.error("Upload failed:", error);
+
+                    failedCount++;
+                }
+            }
+
+            status.textContent =
+                `${successCount} uploaded successfully. ${failedCount} failed.`;
+
+            pendingFiles = [];
+            photoInput.value = "";
+            previewGrid.innerHTML = "";
+
+            await loadPhotos();
+
+            button.disabled = true;
+        }
+
+        // =====================================
+        // LOAD PHOTOS FROM SUPABASE
+        // =====================================
+
+        async function loadPhotos() {
+
+            photoGrid.innerHTML = "";
+            selectedPhotoPaths.clear();
+            updateSelectionUI();
+
+            const { data, error } = await db.storage
+                .from(BUCKET)
+                .list(PARTY_ID, {
+                    limit: 1000,
+                    sortBy: {
+                        column: "created_at",
+                        order: "desc"
+                    }
+                });
+
+            if (error) {
+
+                console.error(error);
+
+                photoGrid.innerHTML =
+                    `<p class="text-danger">Unable to load photos: ${escapeHTML(error.message)}</p>`;
+
+                return;
+            }
+
+            const photos = (data || []).filter(file => {
+                return file.name && file.name !== ".emptyFolderPlaceholder";
+            });
+
+            document.getElementById("photoCount").textContent =
+                photos.length;
+
+            document.getElementById("emptyState").style.display =
+                photos.length ? "none" : "block";
+
+            photos.forEach(file => {
+
+                const path = `${PARTY_ID}/${file.name}`;
+
+                const { data: publicData } = db.storage
+                    .from(BUCKET)
+                    .getPublicUrl(path);
+
+                const card = document.createElement("div");
+
+                card.className = "photo-card";
+                card.dataset.path = path;
+
+                const img = document.createElement("img");
+                img.src = publicData.publicUrl;
+                img.alt = file.name;
+                img.loading = "lazy";
+
+                const checkbox = document.createElement("input");
+                checkbox.type = "checkbox";
+                checkbox.className = "photo-select";
+                checkbox.checked = false;
+
+                checkbox.addEventListener("change", () => {
+                    togglePhoto(path, checkbox.checked);
+                });
+
+                const info = document.createElement("div");
+                info.className = "photo-info";
+                info.textContent = file.name;
+
+                card.appendChild(img);
+                card.appendChild(checkbox);
+                card.appendChild(info);
+
+                photoGrid.appendChild(card);
+            });
+        }
+
+        // =====================================
+        // SELECT / DESELECT INDIVIDUAL PHOTOS
+        // =====================================
+
+        function togglePhoto(path, checked) {
+
+            if (checked) {
+                selectedPhotoPaths.add(path);
+            } else {
+                selectedPhotoPaths.delete(path);
+            }
+
+            const card = document.querySelector(
+                `.photo-card[data-path="${CSS.escape(path)}"]`
+            );
+
+            if (card) {
+                card.classList.toggle("selected", checked);
+            }
+
+            updateSelectionUI();
+        }
+
+        // =====================================
+        // SELECT ALL
+        // =====================================
+
+        document.getElementById("selectAllBtn")
+            .addEventListener("click", () => {
+
+                document.querySelectorAll(".photo-card")
+                    .forEach(card => {
+
+                        const path = card.dataset.path;
+
+                        selectedPhotoPaths.add(path);
+
+                        card.classList.add("selected");
+
+                        card.querySelector(".photo-select").checked = true;
+                    });
+
+                updateSelectionUI();
+            });
+
+        // =====================================
+        // DESELECT ALL
+        // =====================================
+
+        document.getElementById("deselectAllBtn")
+            .addEventListener("click", () => {
+
+                selectedPhotoPaths.clear();
+
+                document.querySelectorAll(".photo-card")
+                    .forEach(card => {
+
+                        card.classList.remove("selected");
+
+                        card.querySelector(".photo-select").checked = false;
+                    });
+
+                updateSelectionUI();
+            });
+
+        // =====================================
+        // UPDATE SELECTED COUNT
+        // =====================================
+
+        function updateSelectionUI() {
+
+            document.getElementById("selectedCount").textContent =
+                selectedPhotoPaths.size;
+
+            document.getElementById("deleteSelectedBtn").disabled =
+                selectedPhotoPaths.size === 0;
+        }
+
+        // =====================================
+        // DELETE SELECTED PHOTOS
+        // Requires an authenticated Supabase
+        // admin session and Storage DELETE policy.
+        // =====================================
+
+        document.getElementById("deleteSelectedBtn")
+            .addEventListener("click", deleteSelectedPhotos);
+
+        async function deleteSelectedPhotos() {
+
+            const paths = [...selectedPhotoPaths];
+
+            if (!paths.length) return;
+
+            // Verify Supabase Auth session.
+            const { data: { user }, error: authError } =
+                await db.auth.getUser();
+
+            if (authError || !user) {
+                alert(
+                    "Please sign in with your authorized admin Supabase account before deleting photos."
+                );
+                return;
+            }
+
+            const confirmed = confirm(
+                `Are you sure you want to delete ${paths.length} selected photos?`
+            );
+
+            if (!confirmed) return;
+
+            const button = document.getElementById("deleteSelectedBtn");
+
+            button.disabled = true;
+            button.textContent = "Deleting...";
+
+            try {
+
+                const { data, error } = await db.storage
+                    .from(BUCKET)
+                    .remove(paths);
+
+                if (error) throw error;
+
+                alert(`${data.length} photos deleted successfully.`);
+
+                await loadPhotos();
+
+            } catch (error) {
+
+                console.error(error);
+
+                alert("Delete failed: " + error.message);
+
+            } finally {
+
+                button.innerHTML =
+                    '<i class="bi bi-trash"></i> Delete Selected';
+
+                updateSelectionUI();
+            }
+        }
+
+        // =====================================
+        // REFRESH GALLERY
+        // =====================================
+
+        document.getElementById("refreshBtn")
+            .addEventListener("click", loadPhotos);
+
+        // =====================================
+        // HTML ESCAPE
+        // =====================================
+
+        function escapeHTML(value) {
+            return String(value).replace(/[&<>"']/g, char => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            })[char]);
+        }
+
+        // =====================================
+        // INITIAL LOAD
+        // =====================================
+
+        loadPhotos();
+
+    </script>
+
+</body>
+</html>

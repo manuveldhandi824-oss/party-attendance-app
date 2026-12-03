@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Group Games App</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="games.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- HEADER -->
+    <header class="app-header">
+        <div>
+    <div class="brand-logo">
+    <img src="images/Lorhan.png" alt="Game Zone Logo">
+   
+
+    </div>
+          
+            <small>Play Together. Win Together.</small>
+        </div>
+        <div class="profile-icon">
+            <i class="bi bi-person-fill"></i>
+        </div>
+    </header>
+
+    <!-- DASHBOARD -->
+    <section class="welcome-section">
+        <h2>Welcome Back!</h2>
+        <p>Manage your groups and games.</p>
+    </section>
+
+    <div class="stats-row">
+        <div class="stat-card">
+            <i class="bi bi-people-fill"></i>
+            <h3 id="groupCount">0</h3>
+            <small>Groups</small>
+        </div>
+        <div class="stat-card">
+            <i class="bi bi-controller"></i>
+            <h3 id="gameCount">0</h3>
+            <small>Games</small>
+        </div>
+        <div class="stat-card">
+            <i class="bi bi-person-check-fill"></i>
+            <h3 id="playerCount">0</h3>
+            <small>Players</small>
+        </div>
+
+
+
+ <div class="stat-card">
+      <i class="bi bi-person-check-fill"></i>
+       <h3 id="winnersContainer">0</h3>
+       <small>Winners</small>
+</div>
+
+
+    </section>
+
+
+
+    </div>
+
+    <!-- GROUP SECTION -->
+    <section class="content-section">
+        <div class="section-heading">
+            <div>
+                <h4>My Groups</h4>
+                <p>Your gaming communities</p>
+            </div>
+
+            <button class="btn btn-primary" data-bs-toggle="modal"
+                    data-bs-target="#groupModal">
+                <i class="bi bi-plus-lg"></i> Create
+            </button>
+        </div>
+
+        <div id="groupsList" class="row g-3">
+            <!-- Groups loaded here -->
+        </div>
+    </section>
+
+</div>
+
+<!-- CREATE GROUP MODAL -->
+<div class="modal fade" id="groupModal">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5>Create New Group</h5>
+                <button class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+                <label class="form-label">Group Name</label>
+                <input type="text" id="groupName" class="form-control"
+                       placeholder="Enter group name">
+
+                <label class="form-label mt-3">Description</label>
+                <textarea id="groupDescription" class="form-control"
+                          placeholder="Enter description"></textarea>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-bs-dismiss="modal">
+                    Cancel
+                </button>
+                <button class="btn btn-primary" onclick="createGroup()">
+                    Create Group
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- GROUP DETAILS MODAL -->
+<div class="modal fade" id="gamesModal">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <h5 id="selectedGroupName">Group Games</h5>
+                    <small>Manage games and players</small>
+                </div>
+                <button class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h6>Games List</h6>
+                    <button class="btn btn-sm btn-success" onclick="showAddGame()">
+                        <i class="bi bi-plus-lg"></i> Add Game
+                    </button>
+                </div>
+
+                <div id="gamesList"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ADD GAME MODAL -->
+<div class="modal fade" id="gameModal">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5>Add New Game</h5>
+                <button class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <label class="form-label">Game Name</label>
+                <input id="gameName" class="form-control"
+                       placeholder="Cricket / Football / Volleyball">
+                <label class="form-label mt-3">Game Date</label>
+                <input type="date" id="gameDate" class="form-control">
+                <label class="form-label mt-3">Location</label>
+                <input id="gameLocation" class="form-control"
+                       placeholder="Enter location">
+               <label class="form-label mt-3">Points</label>
+                <input type="number" id="gamePoints" class="form-control"
+                       value="0" min="0"  step="1" placeholder="Enter game points">
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="createGame()">
+                    Save Game
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- PLAYERS MODAL -->
+<div class="modal fade" id="playersModal">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 id="selectedGameName">Game Players</h5>
+                <button class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group mb-3">
+                    <input id="playerName" class="form-control"
+                           placeholder="Enter player name">
+                    <button class="btn btn-success" onclick="addPlayer()">
+                        Add
+                    </button>
+                </div>
+
+                <div id="playersList"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+
+<!-- Supabase Library -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
+<!-- Supabase Configuration -->
+<script>
+const SUPABASE_URL = "https://spugcjfgyhrxkdtefjdn.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_Ed2Ka1kGLbyjizQlfUyitw_TtXwGRpZ";
+
+
+const db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
+);
+</script>
+
+<!-- Application JavaScript -->
+<script src="games.js"></script>
+
+</body>
+</html>

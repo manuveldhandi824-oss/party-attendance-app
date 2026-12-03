@@ -1,0 +1,290 @@
+       
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at top right, #17274a 0%, transparent 35%),
+        #080d19;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+}
+
+/* HEADER */
+.navbar {
+    background: rgba(13, 22, 40, .95);
+    border-bottom: 1px solid #26344d;
+    padding: 9px 4%;
+}
+
+.brand {
+    font-size: 17px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.brand span {
+    color: #37ddff;
+}
+
+/* MAIN */
+.main-container {
+    max-width: 1050px;
+    margin: auto;
+    padding: 20px 16px;
+}
+
+.page-title {
+    font-size: 21px;
+    font-weight: 800;
+    margin-bottom: 4px;
+}
+
+.page-title span {
+    color: #37ddff;
+}
+
+.subtitle {
+    color: #8998b2;
+    font-size: 10px;
+}
+
+/* UPLOAD */
+.upload-box {
+    background: linear-gradient(135deg, #15243b, #101729);
+    border: 1px dashed #37ddff77;
+    border-radius: 12px;
+    padding: 17px 12px;
+    text-align: center;
+    margin-top: 17px;
+}
+
+.upload-box > i {
+    font-size: 27px;
+    color: #37ddff;
+}
+
+.upload-box h4 {
+    font-size: 14px;
+    margin: 6px 0;
+}
+
+.upload-btn {
+    background: linear-gradient(90deg, #37ddff, #8b5cf6);
+    color: #07111c;
+    border: 0;
+    border-radius: 7px;
+    padding: 7px 13px;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.upload-btn:disabled {
+    opacity: .45;
+}
+
+.preview-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.preview-grid img {
+    width: 55px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+/* TOOLBAR */
+.toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 22px 0 12px;
+}
+
+.toolbar h5 {
+    font-size: 14px;
+    margin: 0;
+}
+
+.toolbar button {
+    font-size: 10px;
+    padding: 6px 9px;
+    border-radius: 6px;
+}
+
+.select-btn {
+    background: #192840;
+    color: #fff;
+    border: 1px solid #344765;
+}
+
+.delete-btn {
+    background: #e7475c;
+    color: #fff;
+    border: none;
+}
+
+.delete-btn:disabled {
+    opacity: .4;
+}
+
+.photo-count {
+    color: #37ddff;
+    font-weight: bold;
+}
+
+/* SMALL PHOTO GALLERY */
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+    gap: 10px;
+}
+
+.photo-card {
+    position: relative;
+    background: #151f32;
+    border: 1px solid #273750;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: .2s;
+}
+
+.photo-card.selected {
+    border: 2px solid #37ddff;
+    box-shadow: 0 0 10px #37ddff55;
+}
+
+.photo-card img {
+    width: 100%;
+    height: 90px;
+    object-fit: cover;
+    display: block;
+    cursor: pointer;
+}
+
+.photo-select {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    width: 17px;
+    height: 17px;
+    accent-color: #37ddff;
+    cursor: pointer;
+}
+
+.photo-info {
+    padding: 5px;
+    font-size: 9px;
+    color: #aebbd0;
+    overflow-wrap: anywhere;
+}
+
+/* EMPTY STATE */
+.empty-state {
+    text-align: center;
+    color: #8996ae;
+    padding: 35px 10px;
+}
+
+.empty-state i {
+    font-size: 35px;
+    color: #37ddff;
+}
+
+.empty-state h5 {
+    font-size: 13px;
+}
+
+.empty-state p {
+    font-size: 10px;
+}
+
+/* STATUS */
+.status {
+    color: #37ddff;
+    font-size: 10px;
+    margin-top: 8px;
+}
+
+.brand-logo img {
+    width: 200px;
+    height: 50px;
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+.brand-logo h5 {
+    font-size: 17px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+.brand-logo h5 span {
+    color: #37ddff;
+}
+
+.brand-logo small {
+    font-size: 8px;
+    letter-spacing: 2px;
+    color: #8992ac;
+}
+
+
+/* MOBILE */
+@media(max-width: 600px) {
+    .main-container {
+        padding: 15px 10px;
+    }
+
+    .page-title {
+        font-size: 19px;
+    }
+
+    .toolbar {
+        align-items: flex-start;
+    }
+
+    .toolbar > div:last-child {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px !important;
+    }
+
+    .toolbar button {
+        flex: 1;
+        font-size: 9px;
+        padding: 7px 5px;
+    }
+
+    .photo-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 7px;
+    }
+
+    .photo-card img {
+        height: 75px;
+    }
+
+    .photo-info {
+        font-size: 8px;
+    }
+
+    .upload-box {
+        padding: 13px 8px;
+    }
+
+    
+}
