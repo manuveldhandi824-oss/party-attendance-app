@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Online Exam</title><link rel="stylesheet" href="exam.css">
+</head><body>
+<section id="login" class="split">
+ <aside class="hero">
+  <div class="word">Exam<span>.</span></div>
+  <div><p>One email, one attempt. Fill one bubble per question and submit before time runs out.</p></div>
+  <div class="omr" aria-hidden="true"><i></i><i class="f"></i><i></i><i></i><i class="f"></i><i></i><i></i><i></i><i></i><i></i><i class="f"></i><i></i></div>
+ </aside>
+ <div class="side-form">
+  <h2>Start your exam</h2>
+  <form id="loginForm">
+   <label for="exam">Exam</label><select id="exam" required></select>
+   <label for="email">Email address</label><input id="email" type="email" autocomplete="email" required placeholder="you@example.com">
+   <div class="row" style="margin-top:22px"><button id="startBtn">Start exam</button></div>
+   <div class="err" id="loginErr" role="alert"></div>
+  </form>
+ </div>
+</section>
+<section id="examView" hidden>
+ <div class="top">
+  <div class="bar"><strong id="examTitle"></strong><span id="timer">--:--</span></div>
+  <div class="track"><div id="fill"></div></div>
+  <nav class="nav" id="nav" aria-label="Question navigator"></nav>
+ </div>
+ <div id="questions"></div>
+ <div class="submitbar"><button id="submitBtn">Submit exam</button><span class="mute" id="progress"></span></div>
+ <div class="err" id="examErr" role="alert"></div>
+</section>
+<section id="result" hidden>
+ <h2>Exam submitted</h2><div class="big" id="score"></div>
+ <p class="mute">Your attempt is recorded. You can close this page.</p>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="examc.js"></script><script src="exam.js"></script>
+</body></html>

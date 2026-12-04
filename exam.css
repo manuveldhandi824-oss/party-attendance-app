@@ -1,0 +1,78 @@
+/* Theme: white + light orange + black. Single bright theme (no dark mode). */
+:root{
+  --bg:#ffffff;          /* page */
+  --tint:#fff3e6;        /* soft orange wash */
+  --card:#ffffff;
+  --ink:#111111;         /* black */
+  --mute:#5c5249;
+  --line:#111111;        /* strong black outlines */
+  --soft:#f3dcc3;        /* hairlines inside tables */
+  --brand:#ffa94d;       /* light orange */
+  --brand-2:#ff8a1f;     /* deeper orange for hover */
+  --ok:#0f7a43;
+  --bad:#c62818;
+  --shadow:4px 4px 0 #111;
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:
+    radial-gradient(circle at 100% 0,#a1a09f 0,transparent 38%),
+    radial-gradient(circle at 0 100%,#eb7b04 0,transparent 36%),
+    var(--bg);
+  background-attachment:fixed}
+h1,h2,h3{font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.2;margin:0 0 .5em}
+h1{font-size:2rem}
+h1::after{content:"";display:block;width:56px;height:8px;background:var(--brand);border:2px solid var(--ink);margin-top:10px}
+main{max-width:760px;margin:0 auto;padding:24px 16px 80px}
+.wrap-wide{max-width:1000px}
+
+.card{background:var(--card);border:2px solid var(--ink);border-radius:10px;box-shadow:var(--shadow);padding:20px;margin-bottom:22px}
+fieldset.card{min-inline-size:auto}
+legend{background:var(--ink);color:var(--brand);font-weight:700;padding:2px 12px;border-radius:999px;font-size:.85rem}
+
+label{display:block;font-weight:700;margin:14px 0 4px}
+input,select,textarea{width:100%;padding:10px 12px;border:2px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);font:inherit}
+input:focus,select:focus,textarea:focus{background:var(--tint)}
+textarea{min-height:90px}
+
+button{padding:11px 22px;border:2px solid var(--k);border-radius:999px;background: #0a0a0a;color: #fffefe;font:inherit;font-weight:800;cursor:pointer;transition:background .12s,color .12s}
+button:hover{background:var(--brand-2)}
+button:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+button.ghost{background:var(--ink);color:#fff;}
+button.ghost:hover{background: var(--brand);}
+button.danger{background:#111;color:#fff}
+button.danger:hover{background:var(--bad)}
+button:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+.err{color:var(--bad);font-weight:600;margin-top:10px;min-height:1.4em}
+.mute{color:var(--mute)}
+
+/* exam bar: black strip, orange timer */
+.bar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--ink);color:#fff;border-radius:10px;padding:10px 16px;box-shadow:var(--shadow)}
+#timer{font:800 1.3rem ui-monospace,Menlo,Consolas,monospace;background:var(--brand);color:var(--ink);padding:2px 12px;border-radius:6px}
+#timer.low{background:var(--bad);color:#fff;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.55}}
+@media(prefers-reduced-motion:reduce){#timer.low{animation:none}}
+
+.q p{font-weight:700;margin:0 0 10px;font-size:1.05rem}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:2px solid var(--ink);border-radius:8px;margin:8px 0;cursor:pointer;font-weight:500;background:#fff}
+.opt:hover{background:var(--tint)}
+.opt:has(input:checked){background:var(--brand);font-weight:700}
+.opt input{width:auto;margin-top:5px;accent-color:#111}
+
+.big{font:800 3.5rem "Trebuchet MS",system-ui,sans-serif;background:var(--brand);border:2px solid var(--ink);display:inline-block;padding:0 18px;border-radius:10px;box-shadow:var(--shadow);margin:8px 0 14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+.tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+
+
+.tabs button{background:#0c0c0c;color: #ffffff;}
+.tabs button.on{background:#020202 ;color: #f09846}
+
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th{background:var(--brand);border-bottom:2px solid var(--ink)}
+th,td{padding:9px 12px;border-bottom:1px solid var(--soft);text-align:left;white-space:nowrap}
+tbody tr:hover{background:var(--tint)}
+[hidden]{display:none!important}
