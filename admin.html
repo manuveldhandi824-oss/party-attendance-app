@@ -1,52 +1,450 @@
-<!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Exam admin</title><link rel="stylesheet" href="exam.css">
-</head><body>
-<main class="wrap-wide">
- <section id="loginV" class="card" style="max-width:420px;margin:40px auto">
-  <h1>Admin sign in</h1>
-  <form id="loginForm">
-   <label for="em">Email</label><input id="em" type="email" required autocomplete="username">
-   <label for="pw">Password</label><input id="pw" type="password" required autocomplete="current-password">
-   <div class="row" style="margin-top:16px"><button>Sign in</button></div>
-   <div class="err" id="loginErr" role="alert"></div>
-  </form>
- </section>
- <section id="app" hidden>
-  <div class="row" style="justify-content:space-between;margin-bottom:16px"><h1 style="margin:0">Exam admin</h1><button class="ghost" id="logout">Sign out</button></div>
-  <div class="tabs"><button data-t="exams" class="on">Exams</button><button data-t="questions">Questions</button><button data-t="results">Results</button></div>
+<!DOCTYPE html>
+<html lang="en">
 
-  <div id="t-exams">
-   <form id="examForm" class="card">
-    <h3>New exam</h3>
-    <label for="xt">Title</label><input id="xt" required>
-    <label for="xd">Duration (minutes)</label><input id="xd" type="number" min="1" value="30" required>
-    <div class="row" style="margin-top:14px"><button>Create exam</button></div>
-   </form>
-   <div class="card scroll"><table><thead><tr><th>Title</th><th>Minutes</th><th>Status</th><th></th></tr></thead><tbody id="examRows"></tbody></table></div>
-  </div>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <div id="t-questions" hidden>
-   <div class="card"><label for="selQ">Exam</label><select id="selQ" class="sel"></select></div>
-   <form id="qForm" class="card">
-    <h3>Add question</h3>
-    <label for="qt">Question</label><textarea id="qt" required></textarea>
-    <label for="qo">Options (one per line, at least 2)</label><textarea id="qo" required></textarea>
-    <div class="row"><div><label for="qc">Correct option number</label><input id="qc" type="number" min="1" value="1" required></div>
-    <div><label for="qm">Marks</label><input id="qm" type="number" min="1" value="1" required></div></div>
-    <div class="row" style="margin-top:14px"><button>Add question</button></div>
-    <div class="err" id="qErr" role="alert"></div>
-   </form>
-   <div id="qList"></div>
-  </div>
+    <title>EXAMORA | Admin Dashboard</title>
 
-  <div id="t-results" hidden>
-   <div class="card row"><div style="flex:1;min-width:200px"><label for="selR">Exam</label><select id="selR" class="sel"></select></div><button class="ghost" id="csv">Download CSV</button></div>
-   <div class="card scroll"><table><thead><tr><th>Email</th><th>Started</th><th>Submitted</th><th>Score</th><th></th></tr></thead><tbody id="resRows"></tbody></table></div>
-  </div>
- </section>
+    <link rel="stylesheet" href="exam.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- ADMIN LOGIN -->
+
+<section id="loginV" class="admin-login">
+
+    <div class="background-glow admin-glow-one"></div>
+    <div class="background-glow admin-glow-two"></div>
+
+    <div class="admin-login-card">
+
+        <div class="admin-brand">
+             <div class="brand-logo">
+    <img src="images/Lorhan.png" alt="Game Zone Logo">
+    </div>
+        </div>
+
+        <div class="admin-lock">♙</div>
+
+        <div class="admin-login-heading">
+            <span>ADMINISTRATION PORTAL</span>
+            <h1>Welcome back.</h1>
+            <p>Sign in to manage your examinations and candidates.</p>
+        </div>
+
+        <form id="loginForm">
+
+            <label for="em">Email address</label>
+
+            <div class="admin-input">
+                <span>✉</span>
+                <input
+                    id="em"
+                    type="email"
+                    required
+                    autocomplete="username"
+                    placeholder="admin@example.com">
+            </div>
+
+            <label for="pw">Password</label>
+
+            <div class="admin-input">
+                <span>◆</span>
+                <input
+                    id="pw"
+                    type="password"
+                    required
+                    autocomplete="current-password"
+                    placeholder="Enter your password">
+            </div>
+
+            <button type="submit" class="admin-signin">
+                Sign in to dashboard
+                <span>→</span>
+            </button>
+
+            <div class="err" id="loginErr" role="alert"></div>
+
+        </form>
+
+        <div class="admin-security">
+            <span>●</span> SECURE ADMIN ACCESS
+        </div>
+
+        <div class="admin-login-footer">
+            © LORHAN · ADMIN CONTROL CENTER
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ADMIN DASHBOARD -->
+
+<main id="app" class="admin-dashboard" hidden>
+
+    <div class="dashboard-glow"></div>
+
+    <!-- HEADER -->
+
+    <header class="admin-header">
+
+        <div class="admin-brand">
+            
+            <div>
+                <div class="brand-logo">
+    <img src="images/Lorhan.png" alt="Game Zone Logo">
+     
+    </div>
+               
+            </div>
+        </div>
+
+        <div class="admin-header-right">
+
+            <div class="admin-profile">
+                <div class="profile-avatar">A</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>System Manager</small>
+                </div>
+            </div>
+
+            <button class="admin-logout" id="logout">
+                <span>↪</span> Sign out
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- WELCOME -->
+
+    <section class="dashboard-welcome">
+
+        <div>
+            <span class="dashboard-tag">
+                <i></i> ADMINISTRATOR WORKSPACE
+            </span>
+
+            <h1>Manage your <span>examinations.</span></h1>
+
+            <p>
+                Create exams, manage questions and monitor candidate results
+                from one central dashboard.
+            </p>
+        </div>
+
+        <div class="welcome-decoration">
+            <div class="welcome-circle">L</div>
+            <div class="welcome-small-circle"></div>
+        </div>
+
+    </section>
+
+
+    <!-- NAVIGATION -->
+
+    <nav class="admin-tabs tabs">
+
+        <button data-t="exams" class="on">
+            <span>▤</span> Exams
+        </button>
+
+        <button data-t="questions">
+            <span>☷</span> Questions
+        </button>
+
+        <button data-t="results">
+            <span>▥</span> Results
+        </button>
+
+    </nav>
+
+
+    <!-- EXAMS -->
+
+    <section id="t-exams" class="admin-section">
+
+        <div class="section-heading">
+            <div>
+                <span>EXAM MANAGEMENT</span>
+                <h2>Examinations</h2>
+                <p>Create and manage your online examinations.</p>
+            </div>
+
+            <div class="section-icon">▤</div>
+        </div>
+
+
+        <form id="examForm" class="admin-card exam-create-card">
+
+            <div class="card-heading">
+                <div class="card-icon">＋</div>
+                <div>
+                    <h3>Create new exam</h3>
+                    <p>Configure your examination details.</p>
+                </div>
+            </div>
+
+            <div class="form-grid">
+
+                <div>
+                    <label for="xt">Examination title</label>
+                    <input
+                        id="xt"
+                        required
+                        placeholder="Enter examination title">
+                </div>
+
+                <div>
+                    <label for="xd">Duration (minutes)</label>
+                    <input
+                        id="xd"
+                        type="number"
+                        min="1"
+                        value="30"
+                        required>
+                </div>
+
+            </div>
+
+            <div class="admin-form-actions">
+                <button type="submit" class="primary-admin-btn">
+                    ＋ Create examination
+                </button>
+            </div>
+
+        </form>
+
+
+        <div class="admin-card table-card">
+
+            <div class="table-heading">
+                <div>
+                    <h3>All examinations</h3>
+                    <p>View and control your examination list.</p>
+                </div>
+
+                <span class="table-status">LIVE MANAGEMENT</span>
+            </div>
+
+            <div class="scroll">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>EXAMINATION</th>
+                            <th>DURATION</th>
+                            <th>STATUS</th>
+                            <th>ACTION</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="examRows"></tbody>
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- QUESTIONS -->
+
+    <section id="t-questions" class="admin-section" hidden>
+
+        <div class="section-heading">
+            <div>
+                <span>QUESTION MANAGEMENT</span>
+                <h2>Question bank</h2>
+                <p>Build your examinations with multiple-choice questions.</p>
+            </div>
+
+            <div class="section-icon">☷</div>
+        </div>
+
+
+        <div class="admin-card">
+
+            <label for="selQ">Select examination</label>
+
+            <select id="selQ" class="sel">
+            </select>
+
+        </div>
+
+
+        <form id="qForm" class="admin-card question-create-card">
+
+            <div class="card-heading">
+                <div class="card-icon">＋</div>
+                <div>
+                    <h3>Add new question</h3>
+                    <p>Enter a question and configure its answer options.</p>
+                </div>
+            </div>
+
+
+            <div class="question-form-body">
+
+                <label for="qt">Question description</label>
+
+                <textarea
+                    id="qt"
+                    required
+                    placeholder="Enter your question here..."></textarea>
+
+
+                <label for="qo">Answer options</label>
+
+                <textarea
+                    id="qo"
+                    required
+                    placeholder="Option A&#10;Option B&#10;Option C&#10;Option D"></textarea>
+
+                <small class="input-hint">
+                    Enter each answer option on a separate line. Minimum 2 options.
+                </small>
+
+
+                <div class="form-grid question-settings">
+
+                    <div>
+                        <label for="qc">Correct option number</label>
+                        <input
+                            id="qc"
+                            type="number"
+                            min="1"
+                            value="1"
+                            required>
+                    </div>
+
+                    <div>
+                        <label for="qm">Marks</label>
+                        <input
+                            id="qm"
+                            type="number"
+                            min="1"
+                            value="1"
+                            required>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="admin-form-actions">
+                <button type="submit" class="primary-admin-btn">
+                    ＋ Add question
+                </button>
+            </div>
+
+            <div class="err" id="qErr" role="alert"></div>
+
+        </form>
+
+
+        <div class="question-list-heading">
+            <h3>Existing questions</h3>
+            <span>QUESTION BANK</span>
+        </div>
+
+        <div id="qList"></div>
+
+    </section>
+
+
+    <!-- RESULTS -->
+
+    <section id="t-results" class="admin-section" hidden>
+
+        <div class="section-heading">
+            <div>
+                <span>PERFORMANCE MONITORING</span>
+                <h2>Exam results</h2>
+                <p>Review submitted attempts and candidate scores.</p>
+            </div>
+
+            <div class="section-icon">▥</div>
+        </div>
+
+
+        <div class="admin-card result-filter">
+
+            <div class="result-filter-field">
+
+                <label for="selR">Select examination</label>
+
+                <select id="selR" class="sel">
+                </select>
+
+            </div>
+
+            <button class="export-btn ghost" id="csv">
+                ↓ Download CSV
+            </button>
+
+        </div>
+
+
+        <div class="admin-card table-card">
+
+            <div class="table-heading">
+                <div>
+                    <h3>Candidate performance</h3>
+                    <p>Examination submission records.</p>
+                </div>
+
+                <span class="table-status">RESULT RECORDS</span>
+            </div>
+
+            <div class="scroll">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>CANDIDATE EMAIL</th>
+                            <th>STARTED</th>
+                            <th>SUBMITTED</th>
+                            <th>SCORE</th>
+                            <th>ACTION</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="resRows"></tbody>
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="admin-footer">
+        <span>LORHAN<span class="brand-dot">.</span></span>
+        <p>DEVELOPED BY Veldhandi ManojKumar</p>
+    </footer>
+
 </main>
+
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="examc.js"></script><script src="admin.js"></script>
-</body></html>
+
+<script src="examc.js"></script>
+<script src="admin.js"></script>
+
+</body>
+</html>

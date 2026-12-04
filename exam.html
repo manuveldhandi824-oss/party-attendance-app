@@ -1,38 +1,335 @@
-<!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Online Exam</title><link rel="stylesheet" href="exam.css">
-</head><body>
-<section id="login" class="split">
- <aside class="hero">
-  <div class="word">Exam<span>.</span></div>
-  <div><p>One email, one attempt. Fill one bubble per question and submit before time runs out.</p></div>
-  <div class="omr" aria-hidden="true"><i></i><i class="f"></i><i></i><i></i><i class="f"></i><i></i><i></i><i></i><i></i><i></i><i class="f"></i><i></i></div>
- </aside>
- <div class="side-form">
-  <h2>Start your exam</h2>
-  <form id="loginForm">
-   <label for="exam">Exam</label><select id="exam" required></select>
-   <label for="email">Email address</label><input id="email" type="email" autocomplete="email" required placeholder="you@example.com">
-   <div class="row" style="margin-top:22px"><button id="startBtn">Start exam</button></div>
-   <div class="err" id="loginErr" role="alert"></div>
-  </form>
- </div>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EXAMORA | Examination Portal</title>
+
+    <link rel="stylesheet" href="exam.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- LOGIN PAGE -->
+<section id="login" class="login-page">
+
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+    <div class="login-layout">
+
+        <aside class="hero-panel">
+
+            <div class="brand">
+                
+                <div class="brand-logo">
+    <img src="images/Lorhan.png" alt="Game Zone Logo">
+    </div>
+               
+            </div>
+
+            <div class="hero-content">
+
+                <div class="live-label">
+                    <span class="live-dot"></span>
+                    ONLINE EXAMINATION PLATFORM
+                </div>
+
+                <h1>
+                    Your Knowledge.<br>
+                    Your <span>Moment.</span><br>
+                    Your Future.
+                </h1>
+
+                <p>
+                    Challenge yourself, showcase your skills and
+                    take the next step towards your goals.
+                </p>
+
+                <div class="hero-stats">
+
+                    <div>
+                        <h2>01</h2>
+                        <span>One attempt</span>
+                    </div>
+
+                    <div>
+                        <h2>100%</h2>
+                        <span>Focus required</span>
+                    </div>
+
+                    <div>
+                        <h2>∞</h2>
+                        <span>Possibilities</span>
+                    </div>
+
+                </div>
+
+                <div class="exam-illustration">
+
+                    <div class="floating-card card-top">
+                        <span class="check-icon">✓</span>
+                        <div>
+                            <strong>Ready to begin?</strong>
+                            <small>Your journey starts here</small>
+                        </div>
+                    </div>
+
+                    <div class="document-card">
+                        <div class="document-header">
+                            <span></span><span></span><span></span>
+                        </div>
+
+                        <div class="document-title"></div>
+                        <div class="document-line"></div>
+                        <div class="document-line short"></div>
+
+                        <div class="answer-row">
+                            <i class="selected"></i>
+                            <span></span>
+                        </div>
+
+                        <div class="answer-row">
+                            <i></i>
+                            <span></span>
+                        </div>
+
+                        <div class="answer-row">
+                            <i></i>
+                            <span></span>
+                        </div>
+
+                        <div class="answer-row">
+                            <i></i>
+                            <span></span>
+                        </div>
+                    </div>
+
+                    <div class="floating-card card-bottom">
+                        <span class="trophy">★</span>
+                        <div>
+                            <strong>Believe in yourself</strong>
+                            <small>Every question counts</small>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="hero-footer">
+                ©  LORHAN · LEARN. ATTEMPT. ACHIEVE.
+            </div>
+
+        </aside>
+
+
+        <!-- LOGIN FORM -->
+        <main class="form-panel">
+
+            <div class="form-top">
+                <span>WELCOME CANDIDATE</span>
+                <div class="secure-label">
+                    <span>●</span> SECURE ACCESS
+                </div>
+            </div>
+
+            <div class="form-content">
+
+                <div class="form-symbol">
+                    <span>↗</span>
+                </div>
+
+                <h2>Let's get started.</h2>
+
+                <p class="form-description">
+                    Enter your details below to access your examination.
+                </p>
+
+                <form id="loginForm">
+
+                    <label for="exam">Select examination</label>
+
+                    <div class="input-wrap">
+                        <span class="input-icon">▤</span>
+                        <select id="exam" required>
+                            <option value="" disabled selected>
+                                Choose your examination
+                            </option>
+                        </select>
+                    </div>
+
+                    <label for="email">Email address</label>
+
+                    <div class="input-wrap">
+                        <span class="input-icon">✉</span>
+                        <input
+                            id="email"
+                            type="email"
+                            autocomplete="email"
+                            placeholder="you@example.com"
+                            required>
+                    </div>
+
+                    <div class="attempt-info">
+                        <span>ⓘ</span>
+                        One email · One attempt · Make it count.
+                    </div>
+
+                    <button id="startBtn" type="submit">
+                        <span>Start examination</span>
+                        <span class="button-arrow">→</span>
+                    </button>
+
+                    <div class="err" id="loginErr" role="alert"></div>
+
+                </form>
+
+                <div class="form-divider">
+                    <span>EXAMINATION GUIDELINES</span>
+                </div>
+
+                <div class="guidelines">
+
+                    <div>
+                        <span>◷</span>
+                        <p>Complete before the timer expires.</p>
+                    </div>
+
+                    <div>
+                        <span>✓</span>
+                        <p>Select one answer per question.</p>
+                    </div>
+
+                    <div>
+                        <span>◆</span>
+                        <p>Submit your answers to finish.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="form-footer">
+                DEVELOPED BY <strong>Veldhandi ManojKumar</strong>
+            </div>
+
+        </main>
+
+    </div>
+
 </section>
+
+
+<!-- EXAM PAGE -->
 <section id="examView" hidden>
- <div class="top">
-  <div class="bar"><strong id="examTitle"></strong><span id="timer">--:--</span></div>
-  <div class="track"><div id="fill"></div></div>
-  <nav class="nav" id="nav" aria-label="Question navigator"></nav>
- </div>
- <div id="questions"></div>
- <div class="submitbar"><button id="submitBtn">Submit exam</button><span class="mute" id="progress"></span></div>
- <div class="err" id="examErr" role="alert"></div>
+
+    <div class="exam-dashboard">
+
+        <header class="exam-header">
+
+            <div class="brand">
+               
+                    <div class="brand-logo">
+    <img src="images/Lorhan.png" alt="Game Zone Logo">
+    </div>
+            </div>
+
+            <div class="exam-heading">
+                <span>EXAMINATION IN PROGRESS</span>
+                <h2 id="examTitle"></h2>
+            </div>
+
+            <div class="timer-card">
+                <span>TIME REMAINING</span>
+                <strong id="timer">--:--</strong>
+            </div>
+
+        </header>
+
+        <div class="exam-progress">
+            <div id="fill"></div>
+        </div>
+
+        <div class="exam-workspace">
+
+            <aside class="question-sidebar">
+
+                <h3>Question navigator</h3>
+                <p>Track your examination progress.</p>
+
+                <nav class="nav" id="nav" aria-label="Question navigator"></nav>
+
+                <div class="sidebar-note">
+                    <span>ⓘ</span>
+                    Review unanswered questions before submitting.
+                </div>
+
+            </aside>
+
+            <main class="question-area">
+
+                <div id="questions"></div>
+
+                <div class="submitbar">
+
+                    <span class="mute" id="progress"></span>
+
+                    <button id="submitBtn">
+                        Submit examination →
+                    </button>
+
+                </div>
+
+                <div class="err" id="examErr" role="alert"></div>
+
+            </main>
+
+        </div>
+
+    </div>
+
 </section>
+
+
+<!-- RESULT PAGE -->
 <section id="result" hidden>
- <h2>Exam submitted</h2><div class="big" id="score"></div>
- <p class="mute">Your attempt is recorded. You can close this page.</p>
+
+    <div class="result-background"></div>
+
+    <div class="result-card">
+
+        <div class="result-icon">✓</div>
+
+        <span class="result-tag">EXAMINATION COMPLETED</span>
+
+        <h2>Well done!</h2>
+
+        <p>Your examination has been successfully submitted.</p>
+
+        <div class="score-container">
+            <span>YOUR FINAL SCORE</span>
+            <div class="big" id="score"></div>
+        </div>
+
+        <p class="result-message">
+            Your attempt is recorded. You can close this page.
+        </p>
+
+        <div class="result-brand">EXAMORA.</div>
+
+    </div>
+
 </section>
+
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="examc.js"></script><script src="exam.js"></script>
-</body></html>
+
+<script src="examc.js"></script>
+<script src="exam.js"></script>
+
+</body>
+</html>
