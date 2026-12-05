@@ -136,6 +136,104 @@ function updateGreeting() {
         `${greeting}<span class="wave"> ✨</span>`;
 }
 
+
+
+
+// intro screen
+
+(() => {
+    const intro = document.getElementById("lorhanIntro");
+
+    if (!intro) return;
+
+    let soundStarted = false;
+
+    // Electronic cinematic startup sound
+    function playLorhanSound() {
+        if (soundStarted) return;
+        soundStarted = true;
+
+        const AudioContext =
+            window.AudioContext || window.webkitAudioContext;
+
+        if (!AudioContext) return;
+
+        const ctx = new AudioContext();
+
+        ctx.resume().then(() => {
+            const now = ctx.currentTime;
+
+            // Deep electronic bass
+            const bass = ctx.createOscillator();
+            const bassGain = ctx.createGain();
+
+            bass.type = "sawtooth";
+            bass.frequency.setValueAtTime(65, now);
+            bass.frequency.exponentialRampToValueAtTime(
+                130, now + 1.2
+            );
+
+            bassGain.gain.setValueAtTime(0, now);
+            bassGain.gain.linearRampToValueAtTime(
+                0.16, now + 0.2
+            );
+            bassGain.gain.exponentialRampToValueAtTime(
+                0.001, now + 2
+            );
+
+            bass.connect(bassGain);
+            bassGain.connect(ctx.destination);
+
+            bass.start(now);
+            bass.stop(now + 2);
+
+            // Electronic startup notes
+            [220, 330, 440, 660, 880].forEach((freq, i) => {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+
+                const start = now + 0.35 + i * 0.22;
+
+                osc.type = "sine";
+                osc.frequency.setValueAtTime(freq, start);
+
+                gain.gain.setValueAtTime(0, start);
+                gain.gain.linearRampToValueAtTime(
+                    0.09, start + 0.06
+                );
+                gain.gain.exponentialRampToValueAtTime(
+                    0.001, start + 0.65
+                );
+
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+
+                osc.start(start);
+                osc.stop(start + 0.7);
+            });
+        });
+    }
+
+    // Start sound on first visitor interaction
+    document.addEventListener(
+        "pointerdown",
+        playLorhanSound,
+        { once: true }
+    );
+
+    // Automatically finish intro
+    setTimeout(() => {
+        intro.classList.add("finish");
+
+        setTimeout(() => {
+            intro.remove();
+        }, 950);
+
+    }, 4800);
+})();
+
+
+
 // Run when page opens
 updateGreeting();
 

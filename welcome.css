@@ -892,3 +892,125 @@ body {
 .choice:hover > i:last-child{transform:translateX(3px)}
 @keyframes pop{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){.modal-box{animation:none}}
+
+
+
+#lorhanIntro {
+    position: fixed;
+    inset: 0;
+    z-index: 9999999;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    perspective: 1200px;
+}
+
+.intro-logo-wrap {
+    width: min(82vw, 1050px);
+    opacity: 0;
+    transform: scale(.35) rotateY(18deg);
+    filter: brightness(0);
+    animation: lorhanReveal 3.2s cubic-bezier(.16,1,.3,1) forwards;
+}
+
+#lorhanLogo {
+    width: 100%;
+    display: block;
+    object-fit: contain;
+    filter:
+        drop-shadow(0 0 15px rgba(255,80,30,.35))
+        drop-shadow(0 0 35px rgba(0,140,255,.2));
+    animation: lorhanGlow 2s ease-in-out 1.4s forwards;
+}
+
+/* Cinematic light sweep */
+#lorhanIntro::after {
+    content: "";
+    position: absolute;
+    width: 35%;
+    height: 180%;
+    top: -40%;
+    left: -60%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.35),
+        rgba(255,255,255,.8),
+        transparent
+    );
+    transform: skewX(-25deg);
+    animation: lorhanSweep 1.5s ease-in-out 1.5s forwards;
+    pointer-events: none;
+}
+
+@keyframes lorhanReveal {
+    0% {
+        opacity: 0;
+        transform: scale(.35) rotateY(18deg);
+        filter: brightness(0);
+    }
+
+    55% {
+        opacity: 1;
+        transform: scale(1.08) rotateY(-5deg);
+        filter: brightness(1.5);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1) rotateY(0);
+        filter: brightness(1);
+    }
+}
+
+@keyframes lorhanGlow {
+    0%, 100% {
+        filter:
+            drop-shadow(0 0 15px rgba(255,80,30,.35));
+    }
+
+    50% {
+        filter:
+            brightness(1.6)
+            drop-shadow(0 0 35px rgba(255,90,30,.8))
+            drop-shadow(0 0 55px rgba(0,140,255,.5));
+    }
+}
+
+@keyframes lorhanSweep {
+    to {
+        left: 150%;
+    }
+}
+
+/* Final Netflix-style zoom */
+#lorhanIntro.finish {
+    animation: screenFade .9s ease forwards;
+}
+
+#lorhanIntro.finish .intro-logo-wrap {
+    animation: logoZoomOut .9s ease-in forwards;
+}
+
+@keyframes logoZoomOut {
+    to {
+        transform: scale(2.5);
+        opacity: 0;
+        filter: brightness(3);
+    }
+}
+
+@keyframes screenFade {
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+@media(max-width:600px) {
+    .intro-logo-wrap {
+        width: 90vw;
+    }
+}
