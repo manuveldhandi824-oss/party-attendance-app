@@ -1,8 +1,13 @@
-// ======================================
-// OPEN-METEO WEATHER API
-// ======================================
+const SUPABASE_URL = "https://spugcjfgyhrxkdtefjdn.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_Ed2Ka1kGLbyjizQlfUyitw_TtXwGRpZ";
 
-// Hyderabad warehouse coordinates
+
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
+);
+
 const LATITUDE = 17.3850;
 const LONGITUDE = 78.4867;
 
@@ -248,10 +253,85 @@ getWarehouseWeather();
 
 getWeatherInfo();
 
+function openAdminLogin() {
+    document.getElementById("adminPopup").classList.add("active");
+}
+
+function closeAdminLogin() {
+    document.getElementById("adminPopup").classList.remove("active");
+    document.getElementById("adminLoginForm").reset();
+    document.getElementById("loginMessage").textContent = "";
+}
+
+
+document.getElementById("adminLoginForm").addEventListener("submit", async function(e) {
+
+    e.preventDefault();
+
+    const loginId = document.getElementById("loginId").value.trim();
+    const password = document.getElementById("adminPassword").value;
+
+    const message = document.getElementById("loginMessage");
+    const loginBtn = this.querySelector('button[type="submit"]');
+
+    message.textContent = "";
+    loginBtn.disabled = true;
+    loginBtn.textContent = "VERIFYING...";
+
+    try {
+
+        // Step 1: Validate Login ID and Password
+        const { data, error } = await supabaseClient.auth.signInWithPassword({
+            email: loginId,
+            password: password
+        });
+
+        if (error) throw error;
+
+        // Step 2: Check Admin Role
+        const { data: profile, error: profileError } = await supabaseClient
+            .from("profiles")
+            .select("role")
+            .eq("id", data.user.id)
+            .maybeSingle();
+
+        if (profileError) throw profileError;
+
+        if (!profile || profile.role !== "admin") {
+            await supabaseClient.auth.signOut();
+            throw new Error("Access denied. Admin account required.");
+        }
+
+        // Step 3: Successful Login
+        message.style.color = "#75d99a";
+        message.textContent = "Login successful! Redirecting...";
+
+        // Step 4: Open Employee Master
+        window.location.href = "employee-master.html";
+       
+
+    } catch (error) {
+
+        message.style.color = "#ff7777";
+        message.textContent = error.message === "Invalid login credentials"
+            ? "Invalid Admin ID or Password."
+            : error.message;
+
+    } finally {
+
+        loginBtn.disabled = false;
+        loginBtn.textContent = "LOGIN";
+
+    }
+
+});
 
 // Manual refresh
 document.getElementById("refreshWeather")
     .addEventListener("click", getWarehouseWeather);
+
+
+    
 
 
 // Automatic refresh every 10 minutes

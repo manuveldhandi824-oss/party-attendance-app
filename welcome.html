@@ -139,8 +139,27 @@
       <span><b>Admin - For Event Management</b><small>Create and manage events</small></span>
       <i class="bi bi-arrow-right"></i>
     </a>
+
+    <!-- Admin Create Employee Master -->
+
+    <!-- <a class="choice" href="employee-master.html">-->
+      <a class="choice"   href="javascript:void(0)"  onclick="openAdminLogin()">
+      <i class="bi bi-person-fill"></i>
+      <span><b>Admin - Create Employee Master</b><small>Create and manage events</small></span>
+      <i class="bi bi-arrow-right"></i>
+      </a>
+
+
+
   </div>
 </div>
+
+
+
+<!-- ADMIN LOGIN POPUP -->
+
+
+
 
 <script>
 const modal = document.getElementById('adminModal');
@@ -271,8 +290,57 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAdminMo
 
 <div id="appContent" style="display:none;"></div>
 
+
+
+
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="welcome.js"></script>
+
+
+<div class="admin-overlay" id="adminPopup">
+
+    <div class="admin-modal">
+
+        <button class="admin-close" onclick="closeAdminLogin()">
+            &times;
+        </button>
+
+        <div class="admin-icon">
+            <i class="bi bi-shield-lock-fill"></i>
+        </div>
+
+        <h2>Admin Login</h2>
+        <p>Authorized access only</p>
+
+        <form id="adminLoginForm">
+
+            <label>Admin ID</label>
+            <input type="text" id="loginId"
+                   placeholder="Enter Admin ID" required>
+
+            <label>Password</label>
+            <input type="password" id="adminPassword"
+                   placeholder="Enter Password" required>
+
+            <div id="loginMessage"></div>
+
+            <button type="submit" id="loginBtn">
+                LOGIN <i class="bi bi-arrow-right"></i>
+            </button>
+
+        </form>
+
+    </div>
+</div>
+
+ 
+ 
+
+
 
 </body>
+<!-- Supabase Library -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- Your JavaScript -->
+<script src="welcome.js"></script>
 </html>
