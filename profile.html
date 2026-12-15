@@ -1,0 +1,262 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lorhan | My Profile</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="profile.css">
+</head>
+
+<body>
+
+<div class="ambient ambient-one"></div>
+<div class="ambient ambient-two"></div>
+
+<div class="page-wrapper">
+
+    <!-- NAVIGATION -->
+
+<nav class="top-nav">
+    <a href="welcome.html" class="brand">
+        <img src="images/Lorhan.png"
+             alt="Lorhan Logo"
+             class="brand-logo">
+
+    </a>
+
+    <div class="nav-right">
+        <span class="portal-status">
+            <span class="status-dot"></span>
+            SECURE PORTAL
+        </span>
+
+        <a href="welcome.html" class="back-link">
+            <i class="bi bi-arrow-left"></i> Dashboard
+        </a>
+    </div>
+</nav>
+
+
+    <!-- PAGE HEADER -->
+    <header class="page-heading">
+        <div>
+            <div class="eyebrow">YOUR PROFESSIONAL IDENTITY</div>
+            <h1>My <span>Profile.</span></h1>
+            <p>One identity. Your journey. Your achievements.</p>
+        </div>
+
+        <div class="heading-decoration">
+            <i class="bi bi-fingerprint"></i>
+        </div>
+    </header>
+
+    <!-- PROFILE CONTAINER -->
+    <main class="profile-layout">
+
+        <!-- LEFT PROFILE CARD -->
+        <aside class="identity-card">
+
+            <div class="identity-top">
+                <span class="card-index">01 / IDENTITY</span>
+                <i class="bi bi-shield-lock"></i>
+            </div>
+
+            <div class="portrait-section">
+                <div class="portrait-glow"></div>
+
+                <div class="portrait-frame">
+                    <img id="profilePreview"
+                         src="images/default-profile.png"
+                         alt="Profile Picture">
+
+                    <label for="profileImage" class="image-edit"
+                           title="Upload profile picture">
+                        <i class="bi bi-camera-fill"></i>
+                    </label>
+                </div>
+
+                <input type="file" id="profileImage"
+                       accept="image/png,image/jpeg,image/webp"
+                       hidden>
+
+                <h2 id="identityName">Your Identity</h2>
+                <p id="identityModule">EMPLOYEE PROFILE</p>
+
+                <div class="identity-badge">
+                    <i class="bi bi-patch-check-fill"></i>
+                    LORHAN MEMBER
+                </div>
+            </div>
+
+            <div class="identity-footer">
+                <div>
+                    <span>EMPLOYEE ID</span>
+                    <strong id="displayEmployeeId">NOT VERIFIED</strong>
+                </div>
+                <i class="bi bi-fingerprint"></i>
+            </div>
+
+        </aside>
+
+        <!-- RIGHT PROFILE FORM -->
+        <section class="details-panel">
+
+            <div class="panel-header">
+                <div>
+                    <span class="section-label">PERSONAL INFORMATION</span>
+                    <h3>Profile Details</h3>
+                    <p>Enter your employee ID to access your profile.</p>
+                </div>
+
+                <div class="edit-indicator" id="editIndicator">
+                    <i class="bi bi-lock-fill"></i> LOCKED
+                </div>
+            </div>
+
+            <!-- EMPLOYEE ID -->
+            <div class="employee-lookup">
+
+                <div class="lookup-icon">
+                    <i class="bi bi-person-vcard"></i>
+                </div>
+
+                <div class="lookup-content">
+                    <label for="employeeId">EMPLOYEE ID</label>
+                    <input type="text"
+                           id="employeeId"
+                           placeholder="Enter your ID (e.g. LSPL-1234)"
+                           autocomplete="off">
+                </div>
+
+                <button type="button" id="verifyBtn" class="verify-btn">
+                    VERIFY <i class="bi bi-arrow-right"></i>
+                </button>
+
+            </div>
+
+            <div id="messageBox" class="message-box" role="status"></div>
+
+            <!-- PROFILE FORM -->
+            <form id="profileForm" autocomplete="off">
+
+                <fieldset id="profileFields" disabled>
+
+                    <div class="form-section-heading">
+                        <span>01</span> BASIC DETAILS
+                    </div>
+
+                    <div class="row g-4">
+
+                        <div class="col-md-12">
+                            <label class="field-label" for="fullName">
+                                FULL NAME
+                            </label>
+                            <input type="text" id="fullName"
+                                   class="luxury-input"
+                                   placeholder="Enter your full name"
+                                   required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="field-label" for="gender">
+                                GENDER
+                            </label>
+                            <select id="gender" class="luxury-input" required>
+                                <option value="">Select Gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                                <option value="Prefer not to say">Prefer not to say</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="field-label" for="dob">
+                                DATE OF BIRTH
+                            </label>
+                            <input type="date" id="dob"
+                                   class="luxury-input" required>
+                        </div>
+
+                    </div>
+
+                    <div class="form-section-heading mt-5">
+                        <span>02</span> PROFESSIONAL DETAILS
+                    </div>
+
+                    <div class="row g-4">
+
+                        <div class="col-md-7">
+                            <label class="field-label" for="module">
+                                SAP MODULE / TECHNOLOGY
+                            </label>
+
+                            <select id="module" class="luxury-input" required>
+                                <option value="">Select Module</option>
+                                <option value="SAP ABAP">SAP ABAP</option>
+                                <option value="SAP CPI">SAP CPI</option>
+                                <option value="SAP Fiori">SAP Fiori</option>
+                                <option value="SAP CAP">SAP CAP</option>
+                                <option value="SAP RAP">SAP RAP</option>
+                                <option value="SAP BTP">SAP BTP</option>
+                                <option value="SAP UI5">SAP UI5</option>
+                                <option value="SAP Functional">SAP Functional</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-5">
+                            <label class="field-label" for="experience">
+                                EXPERIENCE (YEARS)
+                            </label>
+
+                            <input type="number" id="experience"
+                                   class="luxury-input"
+                                   placeholder="e.g. 4.5"
+                                   min="0" max="60" step="0.1" required>
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+
+                        <div class="save-note">
+                            <i class="bi bi-shield-check"></i>
+                            Your profile details are securely stored.
+                        </div>
+
+                        <button type="submit" id="saveBtn" class="save-btn">
+                            <i class="bi bi-check2-circle"></i>
+                            UPDATE PROFILE
+                        </button>
+
+                    </div>
+
+                </fieldset>
+
+            </form>
+
+            <div class="panel-bottom">
+                <span>© LORHAN IT</span>
+                <span>YOUR JOURNEY MATTERS <i class="bi bi-stars"></i></span>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="profile.js"></script>
+
+</body>
+</html>

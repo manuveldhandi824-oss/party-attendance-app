@@ -1123,3 +1123,7 @@ body {
     font-size: 12px;
     margin-top: 10px;
 }
+.profile-icon {
+    background: linear-gradient(135deg, #e5c16b, #ad8435);
+    color: #101116;
+}
