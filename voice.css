@@ -1,0 +1,127 @@
+
+.voice-assistant {
+    position: fixed;
+    right: 15px;
+    bottom: 120px;
+    z-index: 9999;
+    font-family: Arial, sans-serif;
+}
+
+/* Small floating microphone */
+.voice-toggle {
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #d6ad55, #f6d98c);
+    color: #111;
+    font-size: 19px;
+    cursor: pointer;
+    box-shadow: 0 3px 12px #0004;
+}
+
+.voice-panel {
+    display: none;
+    width: 240px;
+    background: #151922;
+    color: white;
+    border: 1px solid #c9a34d;
+    border-radius: 14px;
+    padding: 12px;
+    margin-bottom: 10px;
+    box-shadow: 0 5px 20px #0006;
+}
+
+.voice-panel.active {
+    display: block;
+}
+
+.voice-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.voice-header h3 {
+    margin: 0 0 3px;
+    color: #edcb79;
+    font-size: 14px;
+}
+
+.voice-header small {
+    color: #aaa;
+    font-size: 10px;
+}
+
+#closeVoice {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.voice-animation {
+    display: flex;
+    justify-content: center;
+    padding: 12px;
+}
+
+.voice-circle {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: #302a1d;
+    border: 2px solid #d6ad55;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+}
+
+.voice-circle.listening {
+    animation: pulse 1.2s infinite;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 #d6ad5580; }
+    70% { box-shadow: 0 0 0 12px #d6ad5500; }
+    100% { box-shadow: 0 0 0 0 #d6ad5500; }
+}
+
+.voice-message {
+    text-align: center;
+    color: #edcb79;
+    margin: 7px 0;
+    font-size: 12px;
+}
+
+.voice-transcript {
+    background: #252b36;
+    border-radius: 8px;
+    padding: 8px;
+    min-height: 25px;
+    color: #ddd;
+    font-size: 11px;
+    text-align: center;
+}
+
+.mic-button {
+    width: 100%;
+    margin-top: 10px;
+    padding: 9px;
+    border: none;
+    border-radius: 8px;
+    background: #d6ad55;
+    color: #111;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.voice-hint {
+    color: #aaa;
+    font-size: 9px;
+    text-align: center;
+    margin-bottom: 2px;
+}

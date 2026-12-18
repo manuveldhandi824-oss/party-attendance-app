@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111827" />
+  <title>Lorhan | Office Navigation</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="office-navigation.css" />
+
+  <!-- Supabase JS v2 -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- Google Maps is loaded by office-navigation.js after its callback is ready. -->
+  <script defer src="office-navigation.js"></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+         <div class="brand-logo">
+            <img src="images/Lorhan.png" alt="Lorhan Logo">
+        </div>
+   
+      <span class="secure-label"><i class="bi bi-shield-check"></i> EMPLOYEE ACCESS</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">YOUR DAILY COMMUTE</p>
+      <h1>Find your way<br><em>to the office.</em></h1>
+      <p class="intro-copy">Verify your employee ID, view the route and track your journey to Lorhan.</p>
+    </section>
+
+    <section class="content-grid">
+      <div class="left-column">
+        <section class="panel verify-panel" id="verifyPanel">
+          <div class="section-heading">
+            <span class="step-number">01</span>
+            <div><h2>Employee verification</h2><p>Enter your registered employee ID.</p></div>
+          </div>
+          <form id="employeeForm">
+            <label for="employeeId">EMPLOYEE ID</label>
+            <div class="input-wrap">
+              <i class="bi bi-person-badge"></i>
+              <input id="employeeId" name="employeeId" type="text" placeholder="e.g. LSPL-1234" autocomplete="off" required />
+            </div>
+            <button class="primary-btn" id="verifyBtn" type="submit">
+              Verify employee <i class="bi bi-arrow-right"></i>
+            </button>
+          </form>
+          <p class="status-message" id="verifyMessage" role="status"></p>
+        </section>
+
+        <section class="panel office-panel">
+          <div class="section-heading">
+            <span class="step-number">02</span>
+            <div><h2>Office destination</h2><p>Your fixed Lorhan office location.</p></div>
+          </div>
+          <div class="office-address">
+            <span class="office-icon"><i class="bi bi-buildings"></i></span>
+            <div>
+              <strong>Lorhan IT Services Private Limited</strong>
+              <p>Western Aqua, Ground Floor – Office 2,<br>
+              Plot No. 1, 2, 3 &amp; 4/Part, Survey No. 08,<br>
+              Kondapur, Hyderabad, Telangana – 500084, India.</p>
+            </div>
+          </div>
+          <div class="map-note"><i class="bi bi-geo-alt"></i> Only the Lorhan office destination is shown on the map.</div>
+        </section>
+
+        <section class="panel journey-panel" id="journeyPanel">
+          <div class="section-heading">
+            <span class="step-number">03</span>
+            <div><h2>Your journey</h2><p>Get your route and estimated arrival.</p></div>
+          </div>
+
+          <div class="metrics">
+            <div class="metric"><span>ESTIMATED TIME</span><strong id="etaValue">--</strong></div>
+            <div class="metric"><span>DISTANCE</span><strong id="distanceValue">--</strong></div>
+            <div class="metric"><span>ESTIMATED ARRIVAL</span><strong id="arrivalValue">--</strong></div>
+          </div>
+
+          <p class="location-message" id="locationMessage">Verify your employee ID to enable navigation.</p>
+
+          <div class="journey-actions">
+            <button class="primary-btn" id="startBtn" type="button" disabled>
+              <i class="bi bi-navigation"></i> Start journey
+            </button>
+            <button class="secondary-btn" id="recalculateBtn" type="button" disabled>
+              <i class="bi bi-arrow-clockwise"></i> Recalculate
+            </button>
+          </div>
+
+          <div class="live-tracking" id="trackingPanel" hidden>
+            <div class="tracking-top">
+              <span class="live-dot"></span><strong>JOURNEY IN PROGRESS</strong>
+              <span class="tracking-time" id="elapsedValue">00:00:00</span>
+            </div>
+            <p id="trackingMessage">Your journey timer is running.</p>
+            <button class="arrival-btn" id="arrivedBtn" type="button"><i class="bi bi-flag"></i> I have arrived</button>
+          </div>
+
+          <div class="arrival-card" id="arrivalCard" hidden>
+            <i class="bi bi-check-circle-fill"></i>
+            <div><strong>Welcome to Lorhan!</strong><p id="arrivalSummary">Your journey has been completed.</p></div>
+          </div>
+        </section>
+      </div>
+
+      <section class="map-panel">
+        <div class="map-header">
+          <div><span class="map-kicker">LIVE MAP</span><h2>Office route</h2></div>
+          <span class="map-status" id="mapStatus"><span></span> OFFICE PIN</span>
+        </div>
+        <div id="map" aria-label="Map showing Lorhan office destination">
+          <div class="map-loading"><i class="bi bi-map"></i><strong>Loading Google Maps</strong><span>Office destination will appear here.</span></div>
+        </div>
+        <div class="map-footer">
+          <span><i class="bi bi-pin-map-fill"></i> Lorhan office destination</span>
+          <a id="googleMapsLink" href="https://www.google.com/maps/dir/?api=1&amp;destination=Lorhan+IT+Services+Private+Limited%2C+Western+Aqua%2C+Kondapur%2C+Hyderabad" target="_blank" rel="noopener">Open in Google Maps <i class="bi bi-box-arrow-up-right"></i></a>
+        </div>
+      </section>
+    </section>
+
+    <footer>© <span id="year"></span> Lorhan IT Services Private Limited <span>•</span> Employee commute portal</footer>
+  </main>
+
+
+<!-- Lorhan Voice Assistant -->
+<div id="voiceAssistant" class="voice-assistant">
+    <div id="voicePanel" class="voice-panel">
+        <div class="voice-header">
+            <div>
+                <h3>Lorhan AI Assistant</h3>
+                <small id="voiceStatus">Ready to assist you</small>
+            </div>
+            <button id="closeVoice" aria-label="Close">×</button>
+        </div>
+
+        <div class="voice-animation" id="voiceAnimation">
+            <div class="voice-circle">
+                <span>🎙️</span>
+            </div>
+        </div>
+
+        <div class="voice-message" id="voiceMessage">
+            Hello! How can I help you?
+        </div>
+
+        <div class="voice-transcript" id="voiceTranscript">
+            Your voice command will appear here...
+        </div>
+
+        <button id="startVoice" class="mic-button">
+            🎤 Start Listening
+        </button>
+
+        <p class="voice-hint">
+            Try saying "Open games" or "Go to my profile"
+        </p>
+    </div>
+
+    <button id="voiceToggle" class="voice-toggle"
+            aria-label="Open voice assistant">
+        🎙️
+    </button>
+</div>
+
+<link rel="stylesheet" href="voice.css">
+<script src="voice.js"></script>
+
+</body>
+</html>

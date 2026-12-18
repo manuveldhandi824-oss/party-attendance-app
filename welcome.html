@@ -360,9 +360,55 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAdminMo
  
 
 
+<!-- Lorhan Voice Assistant -->
+<div id="voiceAssistant" class="voice-assistant">
+    <div id="voicePanel" class="voice-panel">
+        <div class="voice-header">
+            <div>
+                <h3>Lorhan AI Assistant</h3>
+                <small id="voiceStatus">Ready to assist you</small>
+            </div>
+            <button id="closeVoice" aria-label="Close">×</button>
+        </div>
+
+        <div class="voice-animation" id="voiceAnimation">
+            <div class="voice-circle">
+                <span>🎙️</span>
+            </div>
+        </div>
+
+        <div class="voice-message" id="voiceMessage">
+            Hello! How can I help you?
+        </div>
+
+        <div class="voice-transcript" id="voiceTranscript">
+            Your voice command will appear here...
+        </div>
+
+        <button id="startVoice" class="mic-button">
+            🎤 Start Listening
+        </button>
+
+        <p class="voice-hint">
+            Try saying "Open games" or "Go to my profile"
+        </p>
+    </div>
+
+    <button id="voiceToggle" class="voice-toggle"
+            aria-label="Open voice assistant">
+        🎙️
+    </button>
+</div>
+
+
+
+<link rel="stylesheet" href="voice.css">
+ <script src="voice.js"></script> 
 
 </body>
 <!-- Supabase Library -->
+
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <!-- Your JavaScript -->

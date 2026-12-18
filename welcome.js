@@ -339,3 +339,5 @@ setInterval(
     getWarehouseWeather,
     10 * 60 * 1000
 );
+
+// voice assistant
